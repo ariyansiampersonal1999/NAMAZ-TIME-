@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b0e">
+    <title>NAMAZ TIME</title>
+
+    <link rel="manifest" href="/static/manifest.webmanifest">
+    <link rel="icon" href="/static/icons/icon.svg">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <div id="app">
+        <header class="header">
+            <h1>NAMAZ <span>TIME</span></h1>
+            <p>YOUR DAILY PRAYER COMPANION</p>
+        </header>
+
+        <main>
+            <section class="location-section">
+                <label for="city">Select Your City</label>
+                <select id="city">
+                    <option value="Dhaka">Dhaka</option>
+                    <option value="Chittagong">Chittagong</option>
+                    <option value="Sylhet">Sylhet</option>
+                    <option value="Rajshahi">Rajshahi</option>
+                    <option value="Khulna">Khulna</option>
+                    <option value="Barisal">Barisal</option>
+                    <option value="Rangpur">Rangpur</option>
+                    <option value="Mymensingh">Mymensingh</option>
+                </select>
+            </section>
+
+            <section class="date-section">
+                <p id="gregorian-date">Loading date...</p>
+                <p id="hijri-date">Loading Islamic date...</p>
+            </section>
+
+            <section class="next-prayer">
+                <p>NEXT PRAYER</p>
+                <h2 id="next-prayer">Loading...</h2>
+                <div id="countdown">00:00:00</div>
+            </section>
+
+            <section class="prayer-section">
+                <h2>DAILY PRAYER TIMES</h2>
+
+                <div class="prayer-card">
+                    <span>Fajr</span>
+                    <strong id="fajr">--:--</strong>
+                </div>
+
+                <div class="prayer-card">
+                    <span>Sunrise</span>
+                    <strong id="sunrise">--:--</strong>
+                </div>
+
+                <div class="prayer-card">
+                    <span>Dhuhr</span>
+                    <strong id="dhuhr">--:--</strong>
+                </div>
+
+                <div class="prayer-card">
+                    <span>Asr</span>
+                    <strong id="asr">--:--</strong>
+                </div>
+
+                <div class="prayer-card">
+                    <span>Maghrib</span>
+                    <strong id="maghrib">--:--</strong>
+                </div>
+
+                <div class="prayer-card">
+                    <span>Isha</span>
+                    <strong id="isha">--:--</strong>
+                </div>
+            </section>
+
+            <section class="calendar-section">
+                <h2>MONTHLY PRAYER CALENDAR</h2>
+                <div id="monthly-calendar">
+                    Loading calendar...
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>NAMAZ TIME</p>
+            <p>Developed by <strong>ARIYAN SIAM</strong></p>
+            <p>Stay Connected</p>
+            <a href="https://www.facebook.com/SIAM.0H" target="_blank">Facebook</a>
+            <a href="https://t.me/ARIYANSIAM" target="_blank">Telegram</a>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("/static/sw.js");
+            });
+        }
+    </script>
+
+</body>
+</html>
