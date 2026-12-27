@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="100" fill="#090909"/>
+<circle cx="256" cy="256" r="190" fill="none" stroke="#d4af37" stroke-width="12"/>
+<path d="M150 310 Q256 120 362 310" fill="none" stroke="#d4af37" stroke-width="18" stroke-linecap="round"/>
+<path d="M170 330 H342" stroke="#d4af37" stroke-width="18" stroke-linecap="round"/>
+<text x="256" y="390" text-anchor="middle" font-size="58" font-weight="bold" fill="#d4af37">NT</text>
+</svg>0
+

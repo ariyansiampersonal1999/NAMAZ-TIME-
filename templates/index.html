@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>NAMAZ TIME</title>
+<link rel="manifest" href="/static/manifest.json">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:#fff;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;margin:20px 0 30px}
+h1{color:#e5bd58;letter-spacing:4px;font-size:30px}
+header p{color:#aaa;font-size:12px;letter-spacing:2px}
+.card{
+ background:#151515;border:1px solid #5b4820;
+ border-radius:16px;padding:20px;margin-bottom:18px;
+}
+h2{color:#e5bd58;font-size:16px}
+select{
+ width:100%;padding:14px;background:#222;
+ color:white;border:1px solid #9d7b32;
+ border-radius:10px;font-size:16px;
+}
+.next{text-align:center}
+.next h2{font-size:14px}
+#nextName{font-size:26px;color:#e5bd58}
+#timer{font-size:32px;font-weight:bold;margin-top:10px}
+.times{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.time{
+ background:#202020;padding:16px;border-radius:10px;
+ display:flex;justify-content:space-between;
+ border:1px solid #302818;
+}
+.time span:last-child{color:#e5bd58;font-weight:bold}
+footer{text-align:center;color:#888;font-size:12px;margin:30px 0}
+</style>
+</head>
+<body>
+
+<header>
+<h1>NAMAZ TIME</h1>
+<p>YOUR DAILY PRAYER COMPANION</p>
+</header>
+
+<div class="card">
+<h2>Select Your City</h2>
+<select id="city">
+<option value="Dhaka">Dhaka</option>
+<option value="Chittagong">Chittagong</option>
+<option value="Rajshahi">Rajshahi</option>
+<option value="Khulna">Khulna</option>
+<option value="Sylhet">Sylhet</option>
+<option value="Barisal">Barisal</option>
+<option value="Rangpur">Rangpur</option>
+<option value="Mymensingh">Mymensingh</option>
+</select>
+</div>
+
+<div class="card next">
+<h2>NEXT PRAYER</h2>
+<div id="nextName">Loading...</div>
+<div id="timer">00:00:00</div>
+</div>
+
+<div class="card">
+<h2>DAILY PRAYER TIMES</h2>
+<div class="times" id="times">
+<div class="time"><span>Fajr</span><span>--:--</span></div>
+<div class="time"><span>Sunrise</span><span>--:--</span></div>
+<div class="time"><span>Dhuhr</span><span>--:--</span></div>
+<div class="time"><span>Asr</span><span>--:--</span></div>
+<div class="time"><span>Maghrib</span><span>--:--</span></div>
+<div class="time"><span>Isha</span><span>--:--</span></div>
+</div>
+</div>
+
+<div class="card">
+<h2>MONTHLY PRAYER CALENDAR</h2>
+<p id="calendar">Loading calendar...</p>
+</div>
+
+<footer>
+NAMAZ TIME<br><br>
+Developed by ARIYAN SIAM
+</footer>
+
+<script>
+const city=document.getElementById("city");
+const names=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"];
+let prayerData={};
+
+async function loadPrayer(){
+ document.getElementById("times").innerHTML="Loading...";
+ document.getElementById("calendar").innerText="Loading calendar...";
+
+ try{
+  const url=`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city.value)}&country=Bangladesh&method=1`;
+  const response=await fetch(url);
+  const result=await response.json();
+
+  if(result.code!==200)throw new Error("API error");
+
+  prayerData=result.data.timings;
+
+  document.getElementById("times").innerHTML=names.map(n=>
+   `<div class="time"><span>${n}</span><span>${prayerData[n]}</span></div>`
+  ).join("");
+
+  document.getElementById("calendar").innerText=
+   "Date: "+result.data.date.readable+
+   " | Islamic Date: "+result.data.date.hijri.date;
+
+  updateNext();
+ }catch(e){
+  document.getElementById("times").innerText="Unable to load prayer times. Check internet.";
+  document.getElementById("calendar").innerText="Calendar unavailable.";
+  document.getElementById("nextName").innerText="Unavailable";
+ }
+}
+
+function updateNext(){
+ const now=new Date();
+ const order=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+ let next=null,nextTime=null;
+
+ for(const name of order){
+  const [h,m]=prayerData[name].split(":").map(Number);
+  const t=new Date();
+  t.setHours(h,m,0,0);
+  if(t>now){next=name;nextTime=t;break;}
+ }
+
+ if(!next){
+  next="Fajr";
+  const [h,m]=prayerData.Fajr.split(":").map(Number);
+  nextTime=new Date();
+  nextTime.setDate(nextTime.getDate()+1);
+  nextTime.setHours(h,m,0,0);
+ }
+
+ document.getElementById("nextName").innerText=next;
+
+ const diff=Math.max(0,nextTime-new Date());
+ const hh=Math.floor(diff/3600000);
+ const mm=Math.floor(diff%3600000/60000);
+ const ss=Math.floor(diff%60000/1000);
+
+ document.getElementById("timer").innerText=
+  [hh,mm,ss].map(v=>String(v).padStart(2,"0")).join(":");
+}
+
+city.addEventListener("change",loadPrayer);
+loadPrayer();
+setInterval(updateNext,1000);
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/static/sw.js");
+  });
+}
+</script>
+
+</body>
+</html>0
+
