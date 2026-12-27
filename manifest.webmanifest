@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "NAMAZ TIME",
+  "short_name": "NAMAZ TIME",
+  "description": "Premium prayer time companion",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090b0e",
+  "theme_color": "#090b0e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/static/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

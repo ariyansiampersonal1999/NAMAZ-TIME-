@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b0e">
+  <meta name="description" content="NAMAZ TIME — Premium prayer times for Bangladesh.">
+  <title>NAMAZ TIME</title>
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="NAMAZ TIME home">
+      <span class="brand-mark">☾</span>
+      <span>NAMAZ <b>TIME</b><small>PREMIUM PRAYER COMPANION</small></span>
+    </a>
+    <button id="installBtn" class="outline-btn" hidden>Install App</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">ASSALAMU ALAIKUM</p>
+      <h1>Your daily <span>prayer times</span></h1>
+      <p class="sub">A calm space to stay connected with every salah.</p>
+      <div class="location-row">
+        <label for="city">Your city</label>
+        <select id="city">
+          <option>Dhaka</option><option>Chattogram</option><option>Rajshahi</option>
+          <option>Khulna</option><option>Sylhet</option><option>Barishal</option>
+          <option>Rangpur</option><option>Mymensingh</option><option>Bogura</option>
+          <option>Shahzadpur</option><option>Comilla</option><option>Jessore</option>
+        </select>
+        <button id="refreshBtn" class="gold-btn">Update</button>
+      </div>
+    </section>
+
+    <section class="date-card">
+      <div><span class="muted">TODAY</span><strong id="gregorianDate">Loading…</strong></div>
+      <div class="hijri"><span class="muted">HIJRI DATE</span><strong id="hijriDate">—</strong></div>
+    </section>
+
+    <section class="next-card">
+      <div>
+        <span class="eyebrow">NEXT PRAYER</span>
+        <h2 id="nextPrayer">Loading…</h2>
+        <p id="nextPrayerTime" class="next-time">—</p>
+      </div>
+      <div class="countdown-wrap">
+        <span class="muted">TIME REMAINING</span>
+        <strong id="countdown">--:--:--</strong>
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">DAILY SCHEDULE</p><h2>Prayer times</h2></div>
+      <span class="live-dot">LIVE DATA</span>
+    </section>
+    <section id="prayerGrid" class="prayer-grid">
+      <div class="loading">Loading prayer times…</div>
+    </section>
+
+    <section class="calendar-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">PLAN AHEAD</p><h2>Monthly calendar</h2></div>
+        <div class="month-controls">
+          <button id="prevMonth" aria-label="Previous month">‹</button>
+          <span id="monthLabel">—</span>
+          <button id="nextMonth" aria-label="Next month">›</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Fajr</th><th>Dhuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr></thead>
+          <tbody id="calendarBody"><tr><td colspan="6">Loading calendar…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="note">
+      <strong>Calculation note</strong>
+      <p>Prayer times are retrieved from AlAdhan using calculation method 1 (Karachi) and Hanafi Asr. These settings are commonly used in Bangladesh but are not certified as an exact copy of the Bangladesh Islamic Foundation's official local timetable. Please compare with your local mosque or the official timetable.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">NAMAZ <b>TIME</b></div>
+    <p>Designed & developed by <strong>ARIYAN SIAM</strong></p>
+    <p class="footer-links"><a href="https://www.facebook.com/SIAM.0H" target="_blank" rel="noopener">Facebook</a><a href="https://t.me/ARIYANSIAM" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/8801898516963" target="_blank" rel="noopener">WhatsApp</a></p>
+    <small>© <span id="year"></span> NAMAZ TIME · All rights reserved</small>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
